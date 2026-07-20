@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="hr">
+<head>
+  
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>unameIT — Mreže, Sigurnost, Web</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <meta name="description" content="Internet i mrežna rješenja (WiFi, Ethernet), računalno savjetovanje, montaža sigurnosnih sustava, izrada web stranica, instalacija TV sustava." />
+  <style>
+    
+    
+    /* Gallery */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 16px;
+  margin-top: 18px;
+}
+.gallery img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 12px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.4);
+}
+.gallery img:hover {
+  transform: scale(1.03);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.6);
+}
+
+
+    :root{
+      --bg:#000000;
+      --card:#000000;
+      --muted:#d5dee7;
+      --accent:#ffca00; /* yellow */
+      --glass: rgba(255,255,255,0.03);
+      --maxw:1100px;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      color-scheme: dark;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background:linear-gradient(180deg,var(--bg),#0b0b0b 70%);
+      color:#fff;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+    }
+    .container{width:90%;max-width:var(--maxw);margin:0 auto;padding:48px 0}
+
+    header{display:flex;align-items:center;justify-content:space-between;padding:12px 0;position:relative}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo {
+  width: 75px;
+  height: 75px;
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+ 
+}
+
+.logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* čuva proporcije logotipa */
+  display: block;
+}
+    h1.site-title{font-size:1rem;margin:0}
+    p.tag{margin:0;color:var(--muted);font-size:0.9rem}
+
+    nav{display:flex;align-items:center}
+    nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-weight:600}
+    nav a:hover{color:var(--accent)}
+
+    /* Hamburger */
+    .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;margin-left:18px;z-index:11}
+    .hamburger span{width:26px;height:3px;background:var(--accent);border-radius:2px;transition:0.4s}
+    .hamburger.active span:nth-child(1){transform:rotate(45deg) translate(5px, 5px)}
+    .hamburger.active span:nth-child(2){opacity:0}
+    .hamburger.active span:nth-child(3){transform:rotate(-45deg) translate(6px, -6px)}
+
+    .mobile-nav{display:flex;flex-direction:column;position:absolute;top:100%;right:0;background:var(--card);padding:12px 18px;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,0.6);z-index:10;opacity:0;pointer-events:none;transform:translateY(-10px);transition:all 0.3s ease}
+    .mobile-nav a{margin:8px 0;color:#fff}
+    .mobile-nav.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:40px;align-items:center;padding:48px 0}
+    .hero h2{font-size:2.4rem;margin:0 0 12px}
+    .hero p{color:var(--muted);margin:0 0 20px}
+    .cta{display:inline-flex;gap:12px;align-items:center;padding:12px 18px;border-radius:10px;background:linear-gradient(90deg,var(--accent),#e6b200);color:#111;font-weight:700;border:none;cursor:pointer}
+
+    .card{background:var(--card);padding:18px;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,0.6)}
+
+    /* Services */
+    .services{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:28px 0}
+    .service{padding:18px;border-radius:12px;background:linear-gradient(180deg,var(--glass),transparent);min-height:120px}
+    .service h3{margin:0 0 8px}
+    .service p{color:var(--muted);margin:0;font-size:0.95rem}
+
+    /* About + Contact */
+    .split{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:start;margin-top:28px}
+    .contact form{display:flex;flex-direction:column;gap:12px}
+    .input,textarea,select{width:100%;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);background:#0b0b0b;color:#fff;font-size:0.95rem}
+    textarea{min-height:140px;resize:vertical}
+    .muted{color:var(--muted);font-size:0.95rem}
+    .submit{display:inline-flex;align-items:center;gap:10px;padding:12px 16px;border-radius:10px;background:transparent;border:1px solid var(--accent);color:var(--accent);cursor:pointer;font-weight:700}
+    .submit[disabled]{opacity:0.45;cursor:not-allowed}
+
+    /* Footer */
+    footer{margin-top:48px;padding:28px 0;border-top:1px solid rgba(255,255,255,0.03);color:var(--muted);font-size:0.9rem;display:flex;justify-content:space-between;align-items:center}
+
+    /* Responsive */
+    @media (max-width:980px){
+      .hero,.split{grid-template-columns:1fr}
+      .services{grid-template-columns:repeat(2,1fr)}
+      nav a{display:none}
+      .hamburger{display:flex}
+    }
+    @media (max-width:620px){
+      .services{grid-template-columns:1fr}
+      .logo{width:44px;height:44px}
+      .hero h2{font-size:1.8rem}
+    }
+
+    /* tiny utilities */
+    .pill{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.03);color:var(--muted);font-weight:600}
+    .service .icon{width:44px;height:44px;border-radius:8px;background:#0b0b0b;display:inline-grid;place-items:center;margin-bottom:12px}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+       <div class="logo">
+  <img src="logo.png" alt="Obrt IT Usluge Logo">
+</div>
+        <div>
+          
+          <h1 class="site-title">T-net,  IT Usluge</h1>
+          <p class="tag">Mreže • Sigurnost • Web • TV instalacije</p>
+        </div>
+      </div>
+      <nav>
+        <a href="#usluge">Usluge</a>
+        <a href="#o-nama">O nama</a>
+        <a href="#kontakt">Kontakt</a>
+        <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <div class="mobile-nav" id="mobileNav">
+          <a href="#usluge" onclick="toggleMenu()">Usluge</a>
+          <a href="#o-nama" onclick="toggleMenu()">O nama</a>
+          <a href="#kontakt" onclick="toggleMenu()">Kontakt</a>
+        </div>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div>
+        <h2>Pouzdana IT rješenja za dom i posao</h2>
+        <p>Projektiramo i implementiramo WiFi i Ethernet mreže, postavljamo sigurnosne kamere i alarmne sustave, izrađujemo moderne web stranice i instaliramo satelitske i zemaljske TV prijamnike.</p>
+        <div style="display:flex;gap:12px;margin-top:18px">
+          <button class="cta" onclick="document.getElementById('kontakt').scrollIntoView({behavior:'smooth'})">Zatraži ponudu</button>
+          <a class="pill" href="#usluge">Saznaj više</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-top:0">Brzi pregled usluga</h3>
+        <ul style="margin:12px 0 0;padding-left:18px;color:var(--muted)">
+          <li>WiFi projektiranje i postavljanje Ethernet infrastrukture</li>
+          <li>Montaža CCTV sustava i alarma</li>
+          <li>Izrada web stranica i održavanje</li>
+          <li>Instalacija satelitskih i zemaljskih TV sustava</li>
+          <li>Računalno savjetovanje i podrška</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="usluge">
+      <h3 style="margin:0 0 8px">Usluge</h3>
+      <p class="muted">Kompletna usluga od savjetovanja do instalacije i održavanja.</p>
+      <div class="services">
+        <div class="service card">
+          <div class="icon">📶</div>
+          <h3>Mrežna rješenja (WiFi & Ethernet)</h3>
+          <p>Projektiranje, kabliranje, optimizacija WiFi mreža za dom, ured i industrijske primjene. Instalacija servera i printera.</p>
+        </div>
+        <div class="service card">
+          <div class="icon">💻</div>
+          <h3>Računalno savjetovanje</h3>
+          <p>Servis, analiza potreba, sigurnosne preporuke, nadogradnje i daljinska podrška.</p>
+        </div>
+        <div class="service card">
+          <div class="icon">🔒</div>
+          <h3>Sigurnosni sustavi</h3>
+          <p>Projektiranje i montaža CCTV kamera, DVR/NVR sustava, alarmnih sistema.</p>
+        </div>
+        <div class="service card">
+          <div class="icon">🌐</div>
+          <h3>Izrada web stranica</h3>
+          <p>Web stranice prilagođene svim uređajima.</p>
+        </div>
+        <div class="service card">
+          <div class="icon">📺</div>
+          <h3>TV sustavi</h3>
+          <p>Instalacija satelitskih i zemaljskih sustava, konfiguracija kanala i podešavanje signala.</p>
+        </div>
+        <div class="service card">
+          <div class="icon">⚙️</div>
+          <h3>Održavanje i podrška</h3>
+          <p>Periodični servisi, nadogradnje i hitna intervencija.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="split" id="o-nama">
+      <div>
+        <h3>O nama</h3>
+        <p class="muted">Mi smo obrt specijaliziran za cjelovita IT rješenja. Fokus nam je na kvaliteti izvedbe, sigurnosti i praktičnim rješenjima koja štede vrijeme i novac naših klijenata.</p>
+
+        <div style="display:flex;gap:12px;margin-top:18px;flex-wrap:wrap">
+          <div class="card" style="flex:1;min-width:200px">
+            <h4 style="margin:0 0 6px">Brzo i precizno</h4>
+            <p class="muted" style="margin:0">Radimo prema standardima i dokumentiramo izvedene sustave.</p>
+          </div>
+          <div class="card" style="flex:1;min-width:200px">
+            <h4 style="margin:0 0 6px">Podrška</h4>
+            <p class="muted" style="margin:0">Nudimo održavanje i daljinsku pomoć s jasno dogovorenim satnicama.</p>
+          </div>
+        </div>
+      </div>
+
+      <aside class="card contact" id="kontakt" aria-labelledby="kontakt-hed">
+        <h3 id="kontakt-hed" style="margin-top:0">Kontakt</h3>
+        <p class="muted">Pošaljite nam osnovne informacije i odgovoriti ćemo u roku od 24h.</p>
+        <form id="contactForm" onsubmit="handleSubmit(event)">
+          <input class="input" type="text" id="name" placeholder="Ime i prezime" required />
+          <input class="input" type="email" id="email" placeholder="E-mail" required />
+          <input class="input" type="tel" id="phone" placeholder="Telefon (opcionalno)" />
+          
+          <textarea id="message" placeholder="Kratak opis zahtjeva" required></textarea>
+          <div style="display:flex;gap:8px;align-items:center;justify-content:space-between">
+            <button class="submit" type="submit" id="submitBtn">Pošalji upit</button>
+            <div class="muted" style="font-size:0.85rem">ili nazovite: <strong style="color:var(--accent)">+385 95 3799 667</strong></div>
+          </div>
+          <div id="result" class="muted" style="margin-top:8px"></div>
+        </form>
+      </aside>
+    </section>
+
+   <!-- IT Technology Gallery -->
+<section id="galerija">
+  
+  <h3 style="margin:0 0 8px"></h3>
+  <p class="muted"></p>
+
+  <div class="gallery">
+    <img src="images/server.jpg" alt="Server rack" loading="lazy">
+    <img src="images/coding.jpg" alt="Programiranje i razvoj web stranica" loading="lazy">
+    <img src="images/network.jpg" alt="Mrežna infrastruktura i kabliranje" loading="lazy">
+    <img src="images/security.jpg" alt="Cyber sigurnost i zaštita podataka" loading="lazy">
+    <img src="images/webdev.jpg" alt="Web razvoj i digitalna rješenja" loading="lazy">
+    <img src="images/wifi.jpg" alt="WiFi i mrežni sustavi" loading="lazy">
+  </div>
+</section>
+    
+    
+    
+    <footer>
+      <div>© <span id="year"></span> T-net · Sva prava pridržana</div>
+      <div style="display:flex;gap:16px;align-items:center">
+      <div class="muted">E-mail: info@t-net.hr</div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+  function handleSubmit(e){
+  e.preventDefault();
+  const btn = document.getElementById('submitBtn');
+  const res = document.getElementById('result');
+  btn.disabled = true; btn.textContent = 'Šaljem...';
+
+  const formData = new FormData();
+  formData.append('name', document.getElementById('name').value);
+  formData.append('email', document.getElementById('email').value);
+  formData.append('phone', document.getElementById('phone').value);
+  formData.append('message', document.getElementById('message').value);
+
+  fetch('send_form.php', {
+    method: 'POST',
+    body: formData
+  })
+  .then(response => response.json())
+  .then(data => {
+    res.textContent = data.message;
+    res.style.color = data.status === 'success' ? 'var(--accent)' : 'red';
+    if(data.status === 'success') document.getElementById('contactForm').reset();
+  })
+  .catch(error => {
+    res.textContent = 'Došlo je do greške, pokušajte kasnije.';
+    res.style.color = 'red';
+    console.error(error);
+  })
+  .finally(() => {
+    btn.disabled = false; 
+    btn.textContent = 'Pošalji upit';
+  });
+}
+
+
+    function toggleMenu(){
+      const nav = document.getElementById('mobileNav');
+      const burger = document.getElementById('hamburger');
+      nav.classList.toggle('show');
+      burger.classList.toggle('active');
+    }
+  </script>
+</body>
+</html>
